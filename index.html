@@ -1,0 +1,247 @@
+<title>Mahmoud & Nanis</title>
+<meta name="claude:search" content="Engagement invitation for Mahmoud and Nanis in pink, lavender and white with flowers. Three pages: an intro with the names, a photo page, and a details page with the date (29 January 2027), time (7:00 PM) and venue, with a Google Maps link. Background music loops. Similar to a digital e-card or wedding invitation.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Tajawal:wght@300;400;500;700&display=swap">
+<style>
+  /* Layout: fixed full-screen stage, flower clusters in the corners, three pages that fade in the centre, logo top-left, music button bottom-left. */
+  :root {
+    color-scheme: light;
+    --bg1: #fff8fc;
+    --bg2: #f5ecff;
+    --bg3: #ffe8f1;
+    --ink: #4a2c5e;
+    --muted: #7d6690;
+    --pink: #f5a3c4;
+    --pink-deep: #c0568f;
+    --lav: #b79ee6;
+    --lav-deep: #7c5cc4;
+    --gold: #ffe3a0;
+    --leaf: #b9dcc4;
+    --font-script: "Great Vibes", "Brush Script MT", cursive;
+    --font-body: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%);
+    color: var(--ink);
+    font-family: var(--font-body); font-size: 18px; line-height: 1.8;
+    overflow: hidden;
+  }
+  .stage { position: relative; height: 100%; width: 100%; overflow: hidden; }
+
+  /* flowers */
+  .fl { position: absolute; width: var(--s); height: var(--s); animation: sway var(--d, 7s) ease-in-out infinite alternate; transform-origin: 50% 50%; pointer-events: none; }
+  .fl svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  @keyframes sway { from { transform: rotate(calc(var(--r, 0deg) - 5deg)); } to { transform: rotate(calc(var(--r, 0deg) + 5deg)); } }
+
+  /* pages */
+  .scene {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+    text-align: center;
+    padding: calc(24px + env(safe-area-inset-top, 0px)) max(30px, env(safe-area-inset-right, 0px)) calc(52px + env(safe-area-inset-bottom, 0px)) max(30px, env(safe-area-inset-left, 0px));
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translateY(16px) scale(.98);
+    transition: opacity .9s ease, transform .9s ease, visibility 0s linear .9s;
+  }
+  .scene.on { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition-delay: 0s; }
+  .scene > * { max-width: 420px; }
+
+  .eyebrow { margin: 0; color: var(--pink-deep); text-transform: uppercase; letter-spacing: .14em; font-size: 14px; font-weight: 500; line-height: 1.5; }
+
+  .names { font-family: var(--font-script); font-weight: 400; margin: 0; line-height: 1.05; display: flex; flex-direction: column; align-items: center; color: var(--pink-deep); font-size: clamp(58px, 18vw, 84px); }
+  .names .amp { font-family: var(--font-body); font-size: 24px; color: var(--lav-deep); line-height: 1.6; }
+  .names span:last-child { color: var(--lav-deep); }
+
+  /* photo: when the picture is chosen, replace the .ph div with <img src="..." alt="Mahmoud & Nanis"> */
+  .arch {
+    height: min(52vh, 380px); aspect-ratio: 3 / 4; max-width: 74vw;
+    border-radius: 999px 999px 14px 14px; padding: 8px;
+    background: linear-gradient(160deg, var(--pink), var(--lav));
+    box-shadow: 0 14px 34px rgba(124, 92, 196, .22);
+  }
+  .arch > * { width: 100%; height: 100%; border-radius: 999px 999px 8px 8px; display: block; object-fit: cover; }
+  .ph { background: #fff; color: var(--muted); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+
+  /* details */
+  .info { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .row { display: flex; flex-direction: column; align-items: center; line-height: 1.3; gap: 2px; }
+  .row + .row { border-top: 1px solid rgba(183, 158, 230, .55); padding-top: 14px; min-width: 190px; }
+  .row small { font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: var(--pink-deep); font-weight: 500; }
+  .row b { font-size: 28px; font-weight: 700; color: var(--ink); }
+  .row b.ltr { direction: ltr; }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 18px; text-decoration: none; padding: 13px 32px; border-radius: 999px; color: #fff; background: linear-gradient(135deg, var(--pink-deep), var(--lav-deep)); box-shadow: 0 10px 24px rgba(192, 86, 143, .3); }
+  .btn svg { width: 20px; height: 20px; fill: currentColor; }
+  .btn:focus-visible, .music:focus-visible, .dot:focus-visible { outline: 3px solid var(--lav-deep); outline-offset: 3px; }
+
+  /* logo */
+  .logo { position: absolute; z-index: 4; top: calc(14px + env(safe-area-inset-top, 0px)); left: max(14px, env(safe-area-inset-left, 0px)); width: 54px; height: 54px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--lav), 0 6px 16px rgba(124, 92, 196, .25); display: flex; align-items: center; justify-content: center; font-family: var(--font-script); font-size: 25px; line-height: 1; color: var(--pink-deep); }
+  .logo i { font-style: normal; font-family: var(--font-body); font-size: 12px; color: var(--lav-deep); padding: 0 1px; }
+  .logo span:last-child { color: var(--lav-deep); }
+
+  /* page dots */
+  .dots { position: absolute; z-index: 3; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; gap: 4px; }
+  .dot { position: relative; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .dot::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--lav); opacity: .4; transition: opacity .5s, transform .5s; }
+  .dot.on::after { opacity: 1; transform: scale(1.4); background: var(--pink-deep); }
+
+  .music { position: absolute; z-index: 4; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: max(14px, env(safe-area-inset-left, 0px)); width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--lav-deep); box-shadow: 0 6px 16px rgba(124, 92, 196, .25); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .music svg { width: 21px; height: 21px; fill: currentColor; }
+  .music .off { display: none; }
+  .music[aria-pressed="false"] .on { display: none; }
+  .music[aria-pressed="false"] .off { display: block; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fl { animation: none; }
+    .scene { transform: none; transition: opacity .6s ease, visibility 0s linear .6s; }
+  }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="flower" viewBox="-50 -50 100 100">
+      <g fill="var(--p)">
+        <ellipse cx="0" cy="-23" rx="13" ry="24"/>
+        <ellipse cx="0" cy="-23" rx="13" ry="24" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-23" rx="13" ry="24" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-23" rx="13" ry="24" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-23" rx="13" ry="24" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-23" rx="13" ry="24" transform="rotate(300)"/>
+      </g>
+      <g fill="#fff" opacity=".35">
+        <ellipse cx="0" cy="-26" rx="5" ry="14"/>
+        <ellipse cx="0" cy="-26" rx="5" ry="14" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-26" rx="5" ry="14" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-26" rx="5" ry="14" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-26" rx="5" ry="14" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-26" rx="5" ry="14" transform="rotate(300)"/>
+      </g>
+      <circle r="9" fill="var(--gold)"/>
+      <circle r="4" fill="#f0b25c"/>
+    </symbol>
+    <symbol id="leaf" viewBox="-20 -50 40 100">
+      <path d="M0 48 C-26 20 -22 -20 0 -48 C22 -20 26 20 0 48 Z" fill="var(--leaf)"/>
+      <path d="M0 44 L0 -36" stroke="#fff" stroke-width="2" opacity=".6" fill="none"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="stage" dir="rtl" lang="ar" id="stage">
+
+  <!-- top-left cluster -->
+  <div class="fl" style="--s:19vmin;top:-3vmin;left:-4vmin;--r:200deg;--d:9s;--p:var(--leaf)"><svg viewBox="-20 -50 40 100"><use href="#leaf"/></svg></div>
+  <div class="fl" style="--s:34vmin;top:-8vmin;left:-8vmin;--d:8s;--p:var(--lav)"><svg viewBox="-50 -50 100 100"><use href="#flower"/></svg></div>
+  <div class="fl" style="--s:22vmin;top:15vmin;left:-3vmin;--d:6.5s;--p:var(--pink)"><svg viewBox="-50 -50 100 100"><use href="#flower"/></svg></div>
+  <div class="fl" style="--s:14vmin;top:4vmin;left:27vmin;--d:7.5s;--p:#fff"><svg viewBox="-50 -50 100 100"><use href="#flower"/></svg></div>
+
+  <!-- top-right -->
+  <div class="fl" style="--s:24vmin;top:-6vmin;right:-6vmin;--d:7s;--p:var(--pink)"><svg viewBox="-50 -50 100 100"><use href="#flower"/></svg></div>
+  <div class="fl" style="--s:15vmin;top:13vmin;right:7vmin;--d:8.5s;--p:var(--lav)"><svg viewBox="-50 -50 100 100"><use href="#flower"/></svg></div>
+
+  <!-- bottom-right cluster -->
+  <div class="fl" style="--s:19vmin;bottom:2vmin;right:-2vmin;--r:-20deg;--d:9s;--p:var(--leaf)"><svg viewBox="-20 -50 40 100"><use href="#leaf"/></svg></div>
+  <div class="fl" style="--s:34vmin;bottom:-9vmin;right:-9vmin;--d:8s;--p:var(--pink)"><svg viewBox="-50 -50 100 100"><use href="#flower"/></svg></div>
+  <div class="fl" style="--s:22vmin;bottom:13vmin;right:-4vmin;--d:6.5s;--p:var(--lav)"><svg viewBox="-50 -50 100 100"><use href="#flower"/></svg></div>
+  <div class="fl" style="--s:14vmin;bottom:6vmin;right:27vmin;--d:7.5s;--p:#fff"><svg viewBox="-50 -50 100 100"><use href="#flower"/></svg></div>
+
+  <!-- bottom-left -->
+  <div class="fl" style="--s:24vmin;bottom:-7vmin;left:-6vmin;--d:7s;--p:var(--lav)"><svg viewBox="-50 -50 100 100"><use href="#flower"/></svg></div>
+  <div class="fl" style="--s:15vmin;bottom:15vmin;left:6vmin;--d:8.5s;--p:var(--pink)"><svg viewBox="-50 -50 100 100"><use href="#flower"/></svg></div>
+
+  <!-- page 1: intro (the tap also starts the music) -->
+  <section class="scene on">
+    <p class="eyebrow" dir="ltr">Engagement Announcement</p>
+    <h1 class="names" dir="ltr"><span>Mahmoud</span><span class="amp">&amp;</span><span>Nanis</span></h1>
+    <button class="btn" id="openBtn" type="button">افتح الدعوة</button>
+  </section>
+
+  <!-- page 2: photo (moves on by itself) -->
+  <section class="scene" data-ms="6000">
+    <div class="arch" id="photoBox">
+      <!-- الصورة: لما تستقر عليها، بدّل السطر اللي تحت بـ  <img src="..." alt="Mahmoud &amp; Nanis"> -->
+      <div class="ph">مكان الصورة</div>
+    </div>
+  </section>
+
+  <!-- page 3: details (stays) -->
+  <section class="scene">
+    <div class="info">
+      <div class="row"><small dir="ltr">Date</small><b class="ltr">29-1-2027</b></div>
+      <div class="row"><small dir="ltr">Time</small><b class="ltr">07:00 P.m</b></div>
+      <div class="row"><small dir="ltr">Location</small><b>قاعة لامور</b></div>
+    </div>
+    <a class="btn" href="https://maps.app.goo.gl/UbmPtp3papnxBLGP7" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      افتح اللوكيشن على جوجل ماب
+    </a>
+  </section>
+
+  <div class="logo" dir="ltr" role="img" aria-label="Mahmoud &amp; Nanis"><span>M</span><i>&amp;</i><span>N</span></div>
+
+  <div class="dots" id="dots"></div>
+
+  <audio id="bgm" loop preload="auto" src="music.mp3"></audio>
+  <button class="music" id="musicBtn" type="button" aria-pressed="true" aria-label="تشغيل أو إيقاف الموسيقى" hidden>
+    <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+    <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13 .4L14.4 12 16 13.6 14.6 15 13 13.4 11.4 15 10 13.6 11.6 12 10 10.4 11.4 9 13 10.6 14.6 9 16 10.4z"/></svg>
+  </button>
+</div>
+
+<script>
+  (function () {
+    var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+    var dotsBox = document.getElementById('dots');
+    var audio = document.getElementById('bgm');
+    var btn = document.getElementById('musicBtn');
+    var timer = null;
+
+    var dots = scenes.map(function (s, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dot';
+      b.setAttribute('aria-label', 'الصفحة ' + (i + 1));
+      b.addEventListener('click', function () { startMusic(); show(i); });
+      dotsBox.appendChild(b);
+      return b;
+    });
+
+    function startMusic() {
+      btn.hidden = false;
+      if (!audio.paused) return;
+      var p = audio.play();
+      if (p && p.then) {
+        p.then(function () { btn.setAttribute('aria-pressed', 'true'); })
+         .catch(function () { btn.setAttribute('aria-pressed', 'false'); });
+      }
+    }
+
+    function show(i) {
+      scenes.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+      dots.forEach(function (el, k) { el.classList.toggle('on', k === i); });
+      clearTimeout(timer);
+      var ms = parseInt(scenes[i].getAttribute('data-ms'), 10);
+      if (ms && i < scenes.length - 1) timer = setTimeout(function () { show(i + 1); }, ms);
+    }
+
+    document.getElementById('openBtn').addEventListener('click', function () {
+      startMusic();
+      show(1);
+    });
+
+    btn.addEventListener('click', function () {
+      if (audio.paused) {
+        audio.play().then(function () { btn.setAttribute('aria-pressed', 'true'); }).catch(function () {});
+      } else {
+        audio.pause();
+        btn.setAttribute('aria-pressed', 'false');
+      }
+    });
+
+    show(0);
+  })();
+</script>
